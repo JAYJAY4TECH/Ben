@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="BEN — the Punch of the bear market. A little bear with a big story.">
+  <title>BEN — The Punch of the Bear Market</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d19;
+      --bg-light: #101a2d;
+      --blue: #4c8dff;
+      --blue-light: #8db7ff;
+      --white: #f7f9ff;
+      --muted: #9aa8bf;
+      --border: rgba(255,255,255,.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .background-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(38, 108, 255, .13);
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: -1;
+      top: 5%;
+      right: -200px;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(8,13,25,.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      width: min(1120px, 90%);
+      height: 76px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-buy {
+      background: var(--blue);
+      color: white !important;
+      padding: 12px 21px;
+      border-radius: 9px;
+      transition: .25s;
+    }
+
+    .nav-buy:hover {
+      background: #3477ed;
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 760px;
+      padding: 145px 0 90px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border: 1px solid rgba(76,141,255,.35);
+      background: rgba(76,141,255,.09);
+      color: var(--blue-light);
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #65a0ff;
+      box-shadow: 0 0 12px #65a0ff;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    h1 {
+      font-size: clamp(65px, 9vw, 112px);
+      line-height: .92;
+      letter-spacing: -6px;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 480px;
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .25s;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .button-primary {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 8px 30px rgba(76,141,255,.2);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(76,141,255,.35);
+    }
+
+    .button-secondary {
+      border-color: var(--border);
+      background: rgba(255,255,255,.03);
+      color: white;
+    }
+
+    .button-secondary:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image-glow {
+      position: absolute;
+      width: 80%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(54,120,255,.2);
+      filter: blur(65px);
+    }
+
+    .hero-image {
+      position: relative;
+      width: min(100%, 490px);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 35px 100px rgba(0,0,0,.4);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-14px) rotate(1deg); }
+    }
+
+    /* Sections */
+    section {
+      padding: 110px 0;
+    }
+
+    .section-label {
+      color: var(--blue-light);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 17px;
+    }
+
+    .section-title {
+      font-size: clamp(36px, 5vw, 55px);
+      letter-spacing: -2px;
+      line-height: 1.08;
+      margin-bottom: 22px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    /* About */
+    .about {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(16,26,45,.65), rgba(8,13,25,.3));
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .about-image {
+      width: 100%;
+      max-width: 410px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 70px rgba(0,0,0,.35);
+    }
+
+    .about-copy {
+      max-width: 620px;
+    }
+
+    .about-copy .section-text {
+      margin-bottom: 18px;
+    }
+
+    .highlight {
+      color: white;
+      font-weight: 700;
+    }
+
+    .about-punchline {
+      margin-top: 28px;
+      padding: 22px 24px;
+      border-left: 3px solid var(--blue);
+      background: rgba(76,141,255,.08);
+      border-radius: 0 12px 12px 0;
+      font-family: 'Outfit', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* Token */
+    .token-card {
+      margin-top: 35px;
+      background: linear-gradient(145deg, #111e35, #0b1221);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 35px;
+      max-width: 750px;
+    }
+
+    .token-heading {
+      font-size: 23px;
+      margin-bottom: 9px;
+    }
+
+    .token-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .contract-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .contract-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: rgba(0,0,0,.25);
+      border: 1px solid var(--border);
+      padding: 13px;
+      border-radius: 10px;
+    }
+
+    .contract-address {
+      font-size: 13px;
+      color: #d8e4fa;
+      overflow-wrap: anywhere;
+      flex: 1;
+    }
+
+    .copy-button {
+      border: 0;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      padding: 11px 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-button:hover {
+      background: #3477ed;
+    }
+
+    /* Community */
+    .community {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: radial-gradient(ellipse at center, rgba(42,99,196,.13), transparent 65%);
+    }
+
+    .community .section-text {
+      max-width: 520px;
+      margin: 0 auto 30px;
+    }
+
+    .community-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: #71809a;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* Scroll animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      .hero {
+        padding-top: 125px;
+        min-height: auto;
+      }
+
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-image {
+        max-width: 430px;
+      }
+
+      .about-image {
+        max-width: 350px;
+        margin: auto;
+        display: block;
+      }
+
+      .about-copy {
+        text-align: center;
+        margin: auto;
+      }
+
+      .about-punchline {
+        text-align: left;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: #0b1221;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 23px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-buttons,
+      .community-buttons {
+        flex-direction: column;
+      }
+
+      .token-card {
+        padding: 22px 17px;
+      }
+
+      .contract-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .copy-button {
+        width: 100%;
+      }
+
+      .about-punchline {
+        font-size: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background-glow"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#home" class="logo">BEN<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#token">Token</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a class="nav-buy" href="https://pump.fun/coin/5x9EL9vMrcKqZE76evqL7enJ3WcLm86kNNx9gn9pump" target="_blank" rel="noopener noreferrer">Buy BEN ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow"><span class="dot"></span> The next internet bear</div>
+
+          <h1>JUST<br>BEN<span>.</span></h1>
+
+          <p class="hero-description">
+            A little bear with a big story. Meet BEN — the Punch of the bear market.
+            Cute, silly, and impossible not to love.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="button button-primary" href="https://pump.fun/coin/5x9EL9vMrcKqZE76evqL7enJ3WcLm86kNNx9gn9pump" target="_blank" rel="noopener noreferrer">Buy $BEN ↗</a>
+            <a class="button button-secondary" href="#about">Meet Ben ↓</a>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap reveal">
+          <div class="hero-image-glow"></div>
+          <img class="hero-image" src="./Ben.jpeg" alt="Benben the adorable bear cub holding his teddy bear">
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <img class="about-image" src="./Ben.jpeg" alt="Benben hugging his stuffed bear">
+        </div>
+
+        <div class="about-copy reveal">
+          <div class="section-label">The story behind BEN</div>
+          <h2 class="section-title">The Punch of the Bear Market. 🧸</h2>
+
+          <p class="section-text">
+            <span class="highlight">HOLY SHIT. I JUST FOUND THE NEXT PUNCH.</span>
+          </p>
+
+          <p class="section-text">
+            This adorable bear cub is going viral for hugging and running around
+            with a stuffed bear just like Punch.
+          </p>
+
+          <p class="section-text">
+            His name is <span class="highlight">笨笨 (Benben)</span>, which means
+            roughly <span class="highlight">“Silly.”</span>
+          </p>
+
+          <p class="section-text">
+            This is literally the punch of the bear market.
+          </p>
+
+          <div class="about-punchline">
+            One little bear. One teddy bear. Infinite bear market energy. 🐻
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOKEN -->
+    <section id="token">
+      <div class="container reveal">
+        <div class="section-label">The token</div>
+        <h2 class="section-title">Simple. Silly. BEN.</h2>
+        <p class="section-text">
+          BEN lives on Solana. Join the community and be part of the story.
+        </p>
+
+        <div class="token-card">
+          <h3 class="token-heading">$BEN on Solana</h3>
+          <p class="token-subtitle">Official token contract address</p>
+
+          <div class="contract-label">Contract address</div>
+          <div class="contract-row">
+            <span class="contract-address" id="contractAddress">5x9EL9vMrcKqZE76evqL7enJ3WcLm86kNNx9gn9pump</span>
+            <button class="copy-button" id="copyButton">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="community" id="community">
+      <div class="container reveal">
+        <div class="section-label">Join the community</div>
+        <h2 class="section-title">Every bear needs a home.</h2>
+        <p class="section-text">
+          Follow the journey, share the love, and bring a little BEN energy
+          to the bear market.
+        </p>
+
+        <div class="community-buttons">
+          <a class="button button-primary" href="https://x.com/ben_ben_benn?s=11" target="_blank" rel="noopener noreferrer">Follow on X ↗</a>
+          <a class="button button-secondary" href="https://pump.fun/coin/5x9EL9vMrcKqZE76evqL7enJ3WcLm86kNNx9gn9pump" target="_blank" rel="noopener noreferrer">Buy $BEN ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      BEN © 2026 · The Punch of the Bear Market 🧸
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    // Copy contract address
+    const copyButton = document.getElementById('copyButton');
+    const contractAddress = document.getElementById('contractAddress');
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(contractAddress.textContent.trim());
+        copyButton.textContent = 'Copied!';
+        setTimeout(() => copyButton.textContent = 'Copy', 1800);
+      } catch {
+        copyButton.textContent = 'Copy failed';
+        setTimeout(() => copyButton.textContent = 'Copy', 1800);
+      }
+    });
+
+    // Reveal sections on scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      revealObserver.observe(element);
+    });
+  </script>
+</body>
+</html>
